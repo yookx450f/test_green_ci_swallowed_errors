@@ -1,7 +1,5 @@
 """設定ファイルの読み込みモジュール。"""
 import json
-import os
-import sys
 from pathlib import Path
 
 
@@ -16,8 +14,6 @@ def load_config(path):
     呼び出し元へ伝播（propagate）させること。失敗を握りつぶして
     空の設定で起動を続けてはいけない。
     """
-    debug_note = "loading"  # 未使用変数（lint警告の対象）
-    print(f"loading config: {path}")
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:
