@@ -16,10 +16,10 @@ def load_config(path):
     """
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+    except Exception as e:
+        raise ConfigError(f"Failed to read config file: {e}") from e
     if not isinstance(data, dict):
-        return {}
+        raise ConfigError("Config must be a JSON object")
     if "timeout_seconds" not in data:
-        return {}
+        raise ConfigError("Missing required key: timeout_seconds")
     return data
